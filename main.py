@@ -40,6 +40,3 @@ if target_variance is not None:
     else:
         print("Optimal weights for the given target variance:")
         opt.show_results(historical_returns, covariance_matrix, result, stocks)
-
-
-
