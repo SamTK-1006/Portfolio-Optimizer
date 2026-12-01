@@ -7,7 +7,7 @@ def historical_mean(data):
     return total / len(data)
 
 # Exponential Weighted Mean Function
-def exponential_weighted_mean(data, exponential_decay_factor = 0.90):
+def exponential_weighted_mean(data, exponential_decay_factor = 0.99):
     sum_weighted_values = 0
     sum_weights = 0
     for i in range(len(data)):

@@ -55,15 +55,14 @@ def check(optimal_weights):
     start_real_price = real_data.iloc[0]
     end_real_price = real_data.iloc[-1]
 
-    start_portfolio_value = np.dot(optimal_weights, start_real_price)
-    end_portfolio_value = np.dot(optimal_weights, end_real_price)
-    real_returns = (end_portfolio_value/start_portfolio_value) - 1
-
-    error = abs(expected_portfolio_returns - real_returns)/real_returns * 100
+    real_returns = (end_real_price - start_real_price) / start_real_price
+    real_portfolio_returns = np.dot(optimal_weights, real_returns)
+    error = abs(expected_portfolio_returns - real_portfolio_returns)
+    
     # Printing Values
     print("Expected Returns: ", expected_portfolio_returns)
-    print("Real Returns: ", real_returns)
-    print("Error: ", error, "%")
+    print("Real Returns: ", real_portfolio_returns)
+    print("Error: ", error)
 
 if __name__ == "__main__":
     backtest()
