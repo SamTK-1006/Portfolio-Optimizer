@@ -3,7 +3,7 @@ import pandas as pd
 import scipy
 import variance
 
-#Using scipy to optimize the portfolio weights
+# Using scipy to optimize the portfolio weights
 def minimum_variance_portfolio(initial_weights, historical_returns, covariance_matrix, target_return, number_of_stocks):
     result = scipy.optimize.minimize(fun=variance.portfolio_variance, x0=initial_weights, 
                                     args=(covariance_matrix,), method='SLSQP', 
@@ -23,6 +23,7 @@ def maximum_return_portfolio(initial_weights, historical_returns, covariance_mat
     )
     return result
 
+# Showing results of collected and predicted data
 def show_results(historical_returns, covariance_matrix, result, stocks):
     # Organizing the results into a table
     portfolio_table = pd.DataFrame({

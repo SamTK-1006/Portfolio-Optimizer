@@ -4,7 +4,7 @@ import mean
 
 # Variance Function
 def variance(data):
-    mean_value = mean.historical_mean(data)
+    mean_value = mean.exponential_weighted_mean(data)
     sum_squared = 0
     for i in range(len(data)):
         sum_squared += (data.iloc[i] - mean_value) ** 2
@@ -12,8 +12,8 @@ def variance(data):
 
 # Covariance Function
 def covariance(data1, data2):
-    mean1 = mean.historical_mean(data1)
-    mean2 = mean.historical_mean(data2)
+    mean1 = mean.exponential_weighted_mean(data1)
+    mean2 = mean.exponential_weighted_mean(data2)
     sum_product = 0
     for i in range(len(data1)):
         sum_product += (data1.iloc[i] - mean1) * (data2.iloc[i] - mean2)
