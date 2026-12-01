@@ -6,7 +6,7 @@ import optimization_functions as opt
 np.set_printoptions(precision = 4, suppress = True)
 
 # Data collection for backtesting
-target_return = 0.10 # Minimum return for portfolio
+target_return = 0.15 # Minimum return for portfolio
 target_variance = None # Maximum variance for portfolio
 stocks = ["AAPL", "KO", "JPM", "JNJ", "XOM"] # Stocks
 start_date = "2022-01-01"
@@ -23,7 +23,7 @@ data = yf.download(stocks, start = start_date, end = end_date, interval = "1d", 
 returns = data.pct_change().dropna()
 
 # Calculating historical returns and covariance matrix
-historical_returns = mean.exponential_weighted_mean(returns)*optimization_period
+historical_returns = mean.shrunken_mean(returns)*optimization_period
 covariance_matrix = variance.covariance_matrix(returns)*optimization_period
 
 def backtest(): 
@@ -47,22 +47,21 @@ def backtest():
 
 def check(optimal_weights):
     # Estimated values
-    historical_returns = mean.exponential_weighted_mean(returns)*optimization_period
     expected_portfolio_returns = np.dot(optimal_weights, historical_returns)
 
     # Real values
     real_data = yf.download(stocks, start = start_test_date, end = end_test_date, auto_adjust = True)["Close"]
-    start_real_price = real_data.iloc[0]
-    end_real_price = real_data.iloc[-1]
+    real_data = real_data.reindex(columns=stocks)
+    real_returns = real_data.pct_change().dropna()
 
-    real_returns = (end_real_price - start_real_price) / start_real_price
+    real_returns = real_returns.mean()*optimization_period
     real_portfolio_returns = np.dot(optimal_weights, real_returns)
     error = abs(expected_portfolio_returns - real_portfolio_returns)
     
     # Printing Values
-    print("Expected Returns: ", expected_portfolio_returns)
-    print("Real Returns: ", real_portfolio_returns)
-    print("Error: ", error)
+    print(f"Expected Returns: {expected_portfolio_returns:.4f}")
+    print(f"Real Returns: {real_portfolio_returns:.4f}")
+    print(f"Error: {error:.4f}")
 
 if __name__ == "__main__":
     backtest()

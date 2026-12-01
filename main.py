@@ -6,7 +6,7 @@ import optimization_functions as opt
 np.set_printoptions(precision=4, suppress = True)
 
 # Input from user
-target_return = 0.10 # Minimum return for portfolio
+target_return = 0.15 # Minimum return for portfolio
 target_variance = None # Maximum variance for portfolio
 stocks = ["AAPL", "KO", "JPM", "JNJ", "XOM"] # Stocks
 time_period = "3y" # Stock history
@@ -20,7 +20,7 @@ data = yf.download(stocks, period = time_period, interval = "1d", auto_adjust = 
 returns = data.pct_change().dropna()
 
 # Calculating historical returns and covariance matrix
-historical_returns = mean.exponential_weighted_mean(returns)*optimization_period
+historical_returns = mean.shrunken_mean(returns)*optimization_period
 covariance_matrix = variance.covariance_matrix(returns)*optimization_period
 
 # Performing target return optimization
